@@ -32,7 +32,8 @@ jobs:
 
       - name: Instalar ferramentas Android
         run: |
-          sdkmanager "platforms;android-37" \
+          sdkmanager --list --channel=3
+          sdkmanager --channel=3 "platforms;android-37" \
             "build-tools;37.0.0" \
             "ndk;28.2.13676358" \
             "cmake;3.22.1"
