@@ -1,0 +1,47 @@
+name: Compilar OpenCineCam
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar ferramentas Android
+        run: |
+          sdkmanager "platforms;android-37" \
+            "build-tools;37.0.0" \
+            "ndk;28.2.13676358" \
+            "cmake;3.22.1"
+
+      - name: Preparar Gradle
+        run: chmod +x gradlew
+
+      - name: Compilar APK
+        run: |
+          ./gradlew --no-daemon \
+            --dependency-verification=strict \
+            assembleDebug
+
+      - name: Disponibilizar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenCineCam-APK
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
