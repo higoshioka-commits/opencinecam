@@ -29,8 +29,8 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools'
-
-            - name: Instalar ferramentas Android
+          
+      - name: Instalar ferramentas Android
         run: |
           sdkmanager --channel=3 "platforms;android-37.0" \
             "build-tools;37.0.0" \
